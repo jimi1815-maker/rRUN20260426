@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>會員註冊表單</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft JhengHei', 
+                'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 
+                'Helvetica Neue', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <div class="min-h-screen py-8 px-4">
+        <div class="max-w-3xl mx-auto bg-white rounded-lg shadow-md p-8">
+            <div id="registrationForm" class="space-y-6">
+                <!-- 昵称 -->
+                <div class="flex items-start">
+                    <label class="w-32 pt-2 text-right pr-4 text-sm">
+                        <span class="text-red-500">※</span> 好友暱的暱稱<br/>NickName
+                    </label>
+                    <div class="flex-1">
+                        <input
+                            type="text"
+                            id="nickname"
+                            class="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:border-blue-500"
+                            placeholder="阿荃"
+                        />
+                    </div>
+                </div>
+
+                <!-- 国籍 -->
+                <div class="flex items-start">
+                    <label class="w-32 pt-2 text-right pr-4 text-sm">
+                        <span class="text-red-500">※</span> 國籍<br/>Location
+                    </label>
+                    <div class="flex-1">
+                        <select
+                            id="location"
+                            class="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:border-blue-500"
+                        >
+                            <option value="TWN-Taiwan">TWN-Taiwan</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- 身份证字号 -->
+                <div class="flex items-start">
+                    <label class="w-32 pt-2 text-right pr-4 text-sm">
+                        <span class="text-red-500">※</span> 身分證字號<br/>ID Number
+                    </label>
+                    <div class="flex-1">
+                        <input
+                            type="text"
+                            id="idNumber"
+                            class="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:border-blue-500"
+                        />
+                    </div>
+                </div>
+
+                <!-- 生日 -->
+                <div class="flex items-start">
+                    <label class="w-32 pt-2 text-right pr-4 text-sm">
+                        <span class="text-red-500">※</span> 生日<br/>Date of Birth
+                    </label>
+                    <div class="flex-1 flex gap-2">
+                        <select
+                            id="year"
+                            class="flex-1 px-3 py-2 border border-gray-300 rounded focus:outline-none focus:border-blue-500"
+                        >
+                            <option value="">年</option>
+                        </select>
+                        <select
+                            id="month"
+                            class="flex-1 px-3 py-2 border border-gray-300 rounded focus:outline-none focus:border-blue-500"
+                        >
+                            <option value="">月</option>
+                        </select>
+                        <select
+                            id="day"
+                            class="flex-1 px-3 py-2 border border-gray-300 rounded focus:outline-none focus:border-blue-500"
+                        >
+                            <option value="">日</option>
+                        </select>
+                    </div>
+                </div>
+                <div id="dateError" class="flex hidden">
+                    <div class="w-32"></div>
+                    <p class="text-red-500 text-sm">请选择完整生日</p>
+                </div>
+
+                <!-- 姓名 -->
+                <div class="flex items-start">
+                    <label class="w-32 pt-2 text-right pr-4 text-sm">
+                        <span class="text-red-500">※</span> 姓名<br/>Name
+                    </label>
+                    <div class="flex-1">
+                        <input
+                            type="text"
+                            id="name"
+                            class="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:border-blue-500"
+                        />
+                        <p id="nameError" class="text-red-500 text-xs mt-1 hidden">请勿填写造假姓名</p>
+                    </div>
+                </div>
+
+                <!-- 性别 -->
+                <div class="flex items-start">
+                    <label class="w-32 pt-2 text-right pr-4 text-sm">
+                        <span class="text-red-500">※</span> 性別<br/>Gender
+                    </label>
+                    <div class="flex-1 pt-2 space-x-6">
+                        <label class="inline-flex items-center cursor-pointer">
+                            <input
+                                type="radio"
+                                name="gender"
+                                value="男"
+                                checked
+                                class="mr-2"
+                            />
+                            男
+                        </label>
+                        <label class="inline-flex items-center cursor-pointer">
+                            <input
+                                type="radio"
+                                name="gender"
+                                value="女"
+                                class="mr-2"
+                            />
+                            女
+                        </label>
+                    </div>
+                </div>
+
+                <!-- 联络电话 -->
+                <div class="flex items-start">
+                    <label class="w-32 pt-2 text-right pr-4 text-sm">
+                        <span class="text-red-500">※</span> 聯絡電話<br/>Contact Number
+                    </label>
+                    <div class="flex-1">
+                        <div class="text-sm text-gray-600 mb-2">行動電話</div>
+                        <input
+                            type="tel"
+                            id="contactNumber"
+                            placeholder="0912345678"
+                            class="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:border-blue-500"
+                        />
+                    </div>
+                </div>
+
+                <!-- 地址 -->
+                <div class="flex items-start">
+                    <label class="w-32 pt-2 text-right pr-4 text-sm">
+                        <span class="text-red-500">※</span> 通訊地址<br/>Address
+                    </label>
+                    <div class="flex-1 space-y-2">
+                        <input
+                            type="text"
+                            id="postalCode"
+                            placeholder="郵遞區號"
+                            class="w-32 px-3 py-2 border border-gray-300 rounded focus:outline-none focus:border-blue-500"
+                        />
+                        <input
+                            type="text"
+                            id="address"
+                            placeholder="請輸入詳細地址(含路名或門牌號碼)"
+                            class="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:border-blue-500"
+                        />
+                        <p id="addressError" class="text-red-500 text-xs hidden">请勿填写虚拟地址或信箱地址完整</p>
+                    </div>
+                </div>
+
+                <!-- 电子信箱 -->
+                <div class="flex items-start">
+                    <label class="w-32 pt-2 text-right pr-4 text-sm">
+                        <span class="text-red-500">※</span> 電子信箱<br/>E-mail
+                    </label>
+                    <div class="flex-1">
+                        <input
+                            type="email"
+                            id="email"
+                            placeholder="example@gmail.com"
+                            class="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:border-blue-500"
+                        />
+                        <p class="text-xs text-red-500 mt-1">
+                            各項通知寄送通知或地址不詳時請填寫,請勿提供虛假人員之正確
+                        </p>
+                        <p id="emailError" class="text-red-500 text-xs mt-1 hidden">请输入有效的电子信箱</p>
+                    </div>
+                </div>
+
+                <!-- 紧急联络人 -->
+                <div class="flex items-start">
+                    <label class="w-32 pt-2 text-right pr-4 text-sm">
+                        <span class="text-red-500">※</span> 緊急聯絡人<br/>Emergency Contact Person
+                    </label>
+                    <div class="flex-1 space-y-3">
+                        <div>
+                            <div class="text-sm text-gray-600 mb-1">緊急聯絡人姓名</div>
+                            <input
+                                type="text"
+                                id="emergencyName"
+                                placeholder="請輸入緊急聯絡人姓名"
+                                class="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:border-blue-500"
+                            />
+                        </div>
+                        <div>
+                            <div class="text-sm text-gray-600 mb-1">緊急聯絡人電話</div>
+                            <input
+                                type="tel"
+                                id="emergencyPhone"
+                                placeholder="請輸入緊急聯絡人電話"
+                                class="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:border-blue-500"
+                            />
+                        </div>
+                        <div>
+                            <div class="text-sm text-gray-600 mb-1">緊急聯絡人關係</div>
+                            <input
+                                type="text"
+                                id="emergencyRelation"
+                                placeholder="請輸入緊急聯絡人關係"
+                                class="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:border-blue-500"
+                            />
+                        </div>
+                        <p id="emergencyError" class="text-red-500 text-xs hidden">紧急联络人、电话与关系人皆须填写</p>
+                    </div>
+                </div>
+
+                <!-- 提交按钮 -->
+                <div class="flex justify-end pt-4">
+                    <button
+                        id="submitBtn"
+                        class="px-8 py-3 bg-orange-500 text-white rounded hover:bg-orange-600 transition-colors font-medium cursor-pointer"
+                    >
+                        新增
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 初始化年月日下拉選單
+        const yearSelect = document.getElementById('year');
+        const monthSelect = document.getElementById('month');
+        const daySelect = document.getElementById('day');
+
+        // 填充年份 (過去100年)
+        for (let i = 0; i < 100; i++) {
+            const year = 2024 - i;
+            const option = document.createElement('option');
+            option.value = year;
+            option.textContent = year;
+            yearSelect.appendChild(option);
+        }
+
+        // 填充月份
+        for (let i = 1; i <= 12; i++) {
+            const option = document.createElement('option');
+            option.value = i;
+            option.textContent = i;
+            monthSelect.appendChild(option);
+        }
+
+        // 填充日期
+        for (let i = 1; i <= 31; i++) {
+            const option = document.createElement('option');
+            option.value = i;
+            option.textContent = i;
+            daySelect.appendChild(option);
+        }
+
+        // 清除錯誤提示
+        function clearError(errorId) {
+            const errorElement = document.getElementById(errorId);
+            if (errorElement) {
+                errorElement.classList.add('hidden');
+            }
+        }
+
+        // 顯示錯誤提示
+        function showError(errorId) {
+            const errorElement = document.getElementById(errorId);
+            if (errorElement) {
+                errorElement.classList.remove('hidden');
+            }
+        }
+
+        // 添加輸入監聽器以清除錯誤
+        document.getElementById('nickname').addEventListener('input', () => clearError('nicknameError'));
+        document.getElementById('idNumber').addEventListener('input', () => clearError('idNumberError'));
+        document.getElementById('year').addEventListener('change', () => clearError('dateError'));
+        document.getElementById('month').addEventListener('change', () => clearError('dateError'));
+        document.getElementById('day').addEventListener('change', () => clearError('dateError'));
+        document.getElementById('name').addEventListener('input', () => clearError('nameError'));
+        document.getElementById('contactNumber').addEventListener('input', () => clearError('contactError'));
+        document.getElementById('address').addEventListener('input', () => clearError('addressError'));
+        document.getElementById('email').addEventListener('input', () => clearError('emailError'));
+        document.getElementById('emergencyName').addEventListener('input', () => clearError('emergencyError'));
+        document.getElementById('emergencyPhone').addEventListener('input', () => clearError('emergencyError'));
+        document.getElementById('emergencyRelation').addEventListener('input', () => clearError('emergencyError'));
+
+        // 表單驗證和提交
+        document.getElementById('submitBtn').addEventListener('click', function() {
+            let isValid = true;
+            
+            // 隱藏所有錯誤
+            document.querySelectorAll('[id$="Error"]').forEach(el => el.classList.add('hidden'));
+
+            // 驗證昵稱
+            const nickname = document.getElementById('nickname').value.trim();
+            if (!nickname) {
+                isValid = false;
+            }
+
+            // 驗證身份證字號
+            const idNumber = document.getElementById('idNumber').value.trim();
+            if (!idNumber) {
+                isValid = false;
+            }
+
+            // 驗證生日
+            const year = document.getElementById('year').value;
+            const month = document.getElementById('month').value;
+            const day = document.getElementById('day').value;
+            if (!year || !month || !day) {
+                showError('dateError');
+                isValid = false;
+            }
+
+            // 驗證姓名
+            const name = document.getElementById('name').value.trim();
+            if (!name) {
+                showError('nameError');
+                isValid = false;
+            }
+
+            // 驗證聯絡電話
+            const contactNumber = document.getElementById('contactNumber').value.trim();
+            if (!contactNumber) {
+                isValid = false;
+            }
+
+            // 驗證地址
+            const address = document.getElementById('address').value.trim();
+            if (!address) {
+                showError('addressError');
+                isValid = false;
+            }
+
+            // 驗證電子信箱
+            const email = document.getElementById('email').value.trim();
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!email) {
+                showError('emailError');
+                isValid = false;
+            } else if (!emailRegex.test(email)) {
+                showError('emailError');
+                isValid = false;
+            }
+
+            // 驗證緊急聯絡人
+            const emergencyName = document.getElementById('emergencyName').value.trim();
+            const emergencyPhone = document.getElementById('emergencyPhone').value.trim();
+            const emergencyRelation = document.getElementById('emergencyRelation').value.trim();
+            if (!emergencyName || !emergencyPhone || !emergencyRelation) {
+                showError('emergencyError');
+                isValid = false;
+            }
+
+            // 如果驗證通過
+            if (isValid) {
+                const gender = document.querySelector('input[name="gender"]:checked').value;
+                const formData = {
+                    nickname,
+                    location: document.getElementById('location').value,
+                    idNumber,
+                    dateOfBirth: { year, month, day },
+                    name,
+                    gender,
+                    contactNumber,
+                    postalCode: document.getElementById('postalCode').value,
+                    address,
+                    email,
+                    emergencyContact: {
+                        name: emergencyName,
+                        phone: emergencyPhone,
+                        relation: emergencyRelation
+                    }
+                };
+
+                console.log('提交的數據:', formData);
+                alert('表單提交成功！\n\n請查看瀏覽器控制台（F12）查看提交的數據');
+            } else {
+                alert('請填寫所有必填欄位');
+            }
+        });
+    </script>
+</body>
+</html>
